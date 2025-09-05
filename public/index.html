@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Weather Forecast</h1>
+            <div class="search-container">
+                <input type="text" id="city-input" placeholder="Enter city name">
+                <button id="search-btn"><i class="fas fa-search"></i></button>
+                <button id="location-btn"><i class="fas fa-location-arrow"></i> Use Current Location</button>
+            </div>
+        </header>
+
+        <main>
+            <div class="current-weather">
+                <div class="weather-info">
+                    <h2 id="location">--</h2>
+                    <div class="current-temp" id="current-temp">--°C</div>
+                    <div class="weather-condition" id="weather-condition">--</div>
+                    <div class="weather-details">
+                        <div><i class="fas fa-temperature-high"></i> Feels like: <span id="feels-like">--°C</span></div>
+                        <div><i class="fas fa-tint"></i> Humidity: <span id="humidity">--%</span></div>
+                        <div><i class="fas fa-wind"></i> Wind: <span id="wind">-- m/s</span></div>
+                    </div>
+                </div>
+                <div class="weather-icon">
+                    <img id="weather-icon" src="https://openweathermap.org/img/wn/01d@2x.png" alt="Weather icon">
+                </div>
+            </div>
+
+            <div class="forecast">
+                <h3>7-Day Forecast</h3>
+                <div class="forecast-container" id="forecast-container">
+                    <!-- Forecast cards will be inserted here by JavaScript -->
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>© <span id="year"></span> Weather Forecast App. Data provided by OpenWeatherMap.</p>
+        </footer>
+    </div>
+
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <div class="error-modal" id="error-modal">
+        <div class="modal-content">
+            <span class="close-btn" id="close-error-modal">&times;</span>
+            <h3>Error</h3>
+            <p id="error-message">An error occurred while fetching weather data.</p>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
